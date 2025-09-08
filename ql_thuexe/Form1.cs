@@ -1,0 +1,40 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace ql_thuexe
+{
+    public partial class Form1 : Form
+    {
+        string connectionString = "Data Source=localhost\\SQLEXPRESS;Initial Catalog=qlthuexe;Integrated Security=True;";
+        DataTable dt = new DataTable();
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+                string query = "SELECT * FROM khach";
+                // Sử dụng SqlDataAdapter để thực thi câu lệnh SQL và điền dữ liệu vào DataTable
+                using (SqlDataAdapter dataAdapter = new SqlDataAdapter(query, connection))
+                {
+                    dataAdapter.Fill(dt);
+                }
+            }
+            CrystalReport2 rp = new CrystalReport2();
+            rp.SetDataSource(dt);
+            crystalReportViewer1.ReportSource = rp;
+        }
+    }
+}
